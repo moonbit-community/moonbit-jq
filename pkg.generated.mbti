@@ -4,28 +4,30 @@ package "moonbit-community/moonjq"
 import {
   "moonbit-community/moonjq/runtime",
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
-pub fn eval(Query, Json) -> Iter[Result[Json, @runtime.EvalError]]
+pub fn eval(Query, @json.Json) -> Iter[Result[@json.Json, @runtime.EvalError]]
 
-pub fn eval_all(Query, Json) -> Array[Json] raise @runtime.EvalError
+pub fn eval_all(Query, @json.Json) -> Array[@json.Json] raise @runtime.EvalError
 
 pub fn parse(String) -> Query raise
 
-pub fn run(String, String) -> Array[Json] raise
+pub fn run(String, String) -> Array[@json.Json] raise
 
-pub fn run_json(Query, Json) -> Array[Json] raise @runtime.EvalError
+pub fn run_json(Query, @json.Json) -> Array[@json.Json] raise @runtime.EvalError
 
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
 pub struct Query {
   // private fields
-} derive(@debug.Debug)
-pub fn Query::eval(Self, Json) -> Iter[Result[Json, @runtime.EvalError]]
-pub fn Query::eval_all(Self, Json) -> Array[Json] raise @runtime.EvalError
-pub fn Query::eval_logs(Self, String) -> Iter[Result[Json, @runtime.EvalError]]
+}
+pub fn Query::eval(Self, @json.Json) -> Iter[Result[@json.Json, @runtime.EvalError]]
+pub fn Query::eval_all(Self, @json.Json) -> Array[@json.Json] raise @runtime.EvalError
+pub fn Query::eval_logs(Self, String) -> Iter[Result[@json.Json, @runtime.EvalError]]
 pub fn Query::to_repr(Self) -> @debug.Repr
 
 // Type aliases

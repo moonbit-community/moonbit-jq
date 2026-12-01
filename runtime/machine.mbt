@@ -300,7 +300,7 @@ pub fn eval(plan : Plan, input : Json) -> Iter[Result[Json, EvalError]] {
     Env::new(),
     false,
   )
-  Iter::new(fn() { machine.next().map(event => event.map(v => v.json)) })
+  Iter(fn() { machine.next().map(event => event.map(v => v.json)) })
 }
 
 ///|

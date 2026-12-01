@@ -14,13 +14,14 @@ pub fn lex_spanned(String) -> Array[LocatedToken] raise LexError
 pub fn parse(String) -> @ast.Expr raise
 
 // Errors
+#derive(Eq, @debug.Debug)
 pub suberror LexError {
   UnexpectedChar(Int32, Char)
   UnterminatedString(Int32)
   UnterminatedRegion(Int32, String)
   InvalidNumber(Int32, String)
   InvalidEscape(Int32, Char)
-} derive(Eq, @debug.Debug)
+}
 pub fn LexError::equal(Self, Self) -> Bool
 pub fn LexError::not_equal(Self, Self) -> Bool
 pub fn LexError::output(Self, &Logger) -> Unit
@@ -28,13 +29,14 @@ pub fn LexError::to_repr(Self) -> @debug.Repr
 pub fn LexError::to_string(Self) -> String
 pub impl Show for LexError
 
+#derive(Eq, @debug.Debug)
 pub(all) suberror ParseError {
   Diagnostic(String, @ast.Span)
   UnexpectedToken(String, String)
   UnexpectedEnd(String)
   InvalidSyntax(String)
   InvalidExpression(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn ParseError::equal(Self, Self) -> Bool
 pub fn ParseError::not_equal(Self, Self) -> Bool
 pub fn ParseError::output(Self, &Logger) -> Unit
@@ -43,14 +45,16 @@ pub fn ParseError::to_string(Self) -> String
 pub impl Show for ParseError
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct LocatedToken {
   token : Token
   span : @ast.Span
-} derive(Eq, @debug.Debug)
+}
 pub fn LocatedToken::equal(Self, Self) -> Bool
 pub fn LocatedToken::not_equal(Self, Self) -> Bool
 pub fn LocatedToken::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Token {
   TNumber(Double)
   TStringStart
@@ -112,7 +116,7 @@ pub(all) enum Token {
   TCatch
   TDef
   TEof
-} derive(Eq, @debug.Debug)
+}
 pub fn Token::equal(Self, Self) -> Bool
 pub fn Token::not_equal(Self, Self) -> Bool
 pub fn Token::output(Self, &Logger) -> Unit

@@ -3,6 +3,7 @@ package "moonbit-community/moonjq/ast"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -10,6 +11,7 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) enum BinaryOp {
   Add
   Subtract
@@ -24,15 +26,16 @@ pub(all) enum BinaryOp {
   GreaterEq
   And
   Or
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn BinaryOp::equal(Self, Self) -> Bool
 pub fn BinaryOp::not_equal(Self, Self) -> Bool
 pub fn BinaryOp::output(Self, &Logger) -> Unit
-pub fn BinaryOp::to_json(Self) -> Json
+pub fn BinaryOp::to_json(Self) -> @json.Json
 pub fn BinaryOp::to_repr(Self) -> @debug.Repr
 pub fn BinaryOp::to_string(Self) -> String
 pub impl Show for BinaryOp
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) enum Expr {
   Located(Span, Expr)
   Identity
@@ -68,36 +71,38 @@ pub(all) enum Expr {
   FunctionDef(String, Array[String], Expr)
   Scope(String, Array[String], Expr, Expr)
   FunctionCall(String, Array[Expr])
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn Expr::equal(Self, Self) -> Bool
 pub fn Expr::not_equal(Self, Self) -> Bool
 pub fn Expr::output(Self, &Logger) -> Unit
-pub fn Expr::to_json(Self) -> Json
+pub fn Expr::to_json(Self) -> @json.Json
 pub fn Expr::to_repr(Self) -> @debug.Repr
 pub fn Expr::to_string(Self) -> String
 pub impl Show for Expr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) enum Literal {
   Null
   Bool(Bool)
   Number(Double)
   String(String)
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn Literal::equal(Self, Self) -> Bool
 pub fn Literal::not_equal(Self, Self) -> Bool
 pub fn Literal::output(Self, &Logger) -> Unit
-pub fn Literal::to_json(Self) -> Json
+pub fn Literal::to_json(Self) -> @json.Json
 pub fn Literal::to_repr(Self) -> @debug.Repr
 pub fn Literal::to_string(Self) -> String
 pub impl Show for Literal
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct Span {
   start : Int32
   end : Int32
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn Span::equal(Self, Self) -> Bool
 pub fn Span::not_equal(Self, Self) -> Bool
-pub fn Span::to_json(Self) -> Json
+pub fn Span::to_json(Self) -> @json.Json
 pub fn Span::to_repr(Self) -> @debug.Repr
 
 // Type aliases

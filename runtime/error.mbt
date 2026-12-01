@@ -1,8 +1,9 @@
 ///|
 /// A query failure, carrying the original JSON error value and optional source span.
+#derive(Debug)
 pub(all) suberror EvalError {
   EvalError(Json, @ast.Span?)
-} derive(Debug)
+}
 
 ///|
 /// The JSON value passed to `catch`.

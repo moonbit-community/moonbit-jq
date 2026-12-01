@@ -10,9 +10,10 @@
 
 ///|
 /// A generated JSON value, wrapped so it can carry `Arbitrary`/`Shrink`.
+#derive(Debug)
 struct JV {
   v : Json
-} derive(Debug)
+}
 
 ///|
 fn rand_below(rs : @quickcheck.RandomState, n : Int32) -> Int32 {
@@ -198,10 +199,11 @@ impl @quickcheck.Shrink for JV with fn shrink(self) {
 /// A pair of JSON values where the second is often derived from the first
 /// (equal, a shrink of it, or sharing its type), so that comparison
 /// properties see equal and near-equal values and not just type-rank ties.
+#derive(Debug)
 struct JPair {
   a : Json
   b : Json
-} derive(Debug)
+}
 
 ///|
 impl @quickcheck.Arbitrary for JPair with fn arbitrary(size, rs) {
@@ -241,11 +243,12 @@ impl @quickcheck.Shrink for JPair with fn shrink(self) {
 ///|
 /// A JSON value together with one of its paths (as produced by `paths`) and
 /// a replacement value.
+#derive(Debug)
 struct JPathCase {
   v : Json
   path : Json
   x : Json
-} derive(Debug)
+}
 
 ///|
 impl @quickcheck.Arbitrary for JPathCase with fn arbitrary(size, rs) {
@@ -291,10 +294,11 @@ impl @quickcheck.Shrink for JPathCase with fn shrink(self) {
 ///|
 /// A fresh path (keys and small non-negative indices) to be created by
 /// `setpath` on `null`.
+#derive(Debug)
 struct FreshPath {
   path : Array[Json]
   x : Json
-} derive(Debug)
+}
 
 ///|
 impl @quickcheck.Arbitrary for FreshPath with fn arbitrary(size, rs) {
@@ -1391,10 +1395,11 @@ fn gen_query(rs : @quickcheck.RandomState, depth : Int32) -> Array[String] {
 ///|
 /// A generated query: grammar output, optionally perturbed by deleting or
 /// inserting one token so that invalid queries are exercised too.
+#derive(Debug)
 struct QuerySrc {
   tokens : Array[String]
   mutated : Bool
-} derive(Debug)
+}
 
 ///|
 fn QuerySrc::text(self : QuerySrc) -> String {

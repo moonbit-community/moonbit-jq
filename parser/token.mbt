@@ -1,5 +1,6 @@
 ///|
 /// Token types for jq lexer
+#derive(Eq, Debug)
 pub(all) enum Token {
   // Literals
   TNumber(Double)
@@ -68,7 +69,7 @@ pub(all) enum Token {
   TCatch // catch
   TDef // def
   TEof
-} derive(Eq, Debug)
+}
 
 ///|
 /// Preserve method-style access to derived equality operations.
