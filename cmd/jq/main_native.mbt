@@ -129,7 +129,7 @@ fn read_query(source : QuerySource) -> String raise {
 ///|
 async fn read_input(source : InputSource) -> String {
   match source {
-    Stdin => @stdio.stdin.read_all().text()
+    Stdin => @stdio.stdin.text.read_all()
     File(path) => @fs.read_file_to_string(path)
   }
 }
@@ -175,8 +175,8 @@ async fn write_results(
       Ok(v) => v
       Err(err) => raise err
     }
-    @stdio.stdout.write(render_result(value, raw_output, compact_output))
-    @stdio.stdout.write("\n")
+    @stdio.stdout.text.write(render_result(value, raw_output, compact_output))
+    @stdio.stdout.text.write("\n")
   }
 }
 
@@ -185,9 +185,9 @@ async fn main {
   let args = @env.args()[1:]
   match parse_cli(args) {
     Error(msg) => {
-      @stdio.stderr.write(msg)
+      @stdio.stderr.text.write(msg)
       if !msg.has_suffix("\n") {
-        @stdio.stderr.write("\n")
+        @stdio.stderr.text.write("\n")
       }
       @sys.exit(2)
       return
@@ -195,14 +195,14 @@ async fn main {
     Run(options) => {
       let query_text = read_query(options.query) catch {
         err => {
-          @stdio.stderr.write("moonjq: \{err}\n")
+          @stdio.stderr.text.write("moonjq: \{err}\n")
           @sys.exit(2)
           return
         }
       }
       let query = @moonjq.parse(query_text) catch {
         err => {
-          @stdio.stderr.write("moonjq: \{err}\n")
+          @stdio.stderr.text.write("moonjq: \{err}\n")
           @sys.exit(3)
           return
         }
@@ -226,7 +226,7 @@ async fn main {
         }
       } catch {
         err => {
-          @stdio.stderr.write("moonjq: \{err}\n")
+          @stdio.stderr.text.write("moonjq: \{err}\n")
           @sys.exit(5)
           return
         }

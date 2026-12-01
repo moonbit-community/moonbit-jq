@@ -14,7 +14,6 @@ description = "Run jq-compatible filters over JSON Lines input"
 
 import {
   "moonbit-community/moonjq@0.2.0",
-  "moonbitlang/async@0.22.4",
   "moonbitlang/x@0.5.1",
 }
 
