@@ -1,7 +1,6 @@
 import {
   "moonbit-community/moonjq",
-  "moonbitlang/async",
-  "moonbitlang/async/stdio",
+  "moonbitlang/core/async/stdio",
   "moonbitlang/core/argparse",
   "moonbitlang/core/env",
   "moonbitlang/core/json",

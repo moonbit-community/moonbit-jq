@@ -63,7 +63,7 @@ fn parse_cli(args : ArrayView[String]) -> CliParseResult {
 ///|
 async fn read_input(source : InputSource) -> String {
   match source {
-    Stdin => @stdio.stdin.read_all().text()
+    Stdin => @stdio.stdin.text.read_all()
     File(path) => @fs.read_file_to_string(path)
     Inline(text) => text
   }
@@ -76,8 +76,8 @@ async fn write_results(results : Iter[Result[Json, @moonjq.EvalError]]) -> Unit 
       Ok(v) => v
       Err(err) => raise err
     }
-    @stdio.stdout.write(value.stringify())
-    @stdio.stdout.write("\n")
+    @stdio.stdout.text.write(value.stringify())
+    @stdio.stdout.text.write("\n")
   }
 }
 
@@ -86,9 +86,9 @@ async fn main {
   let args = @env.args()[1:]
   match parse_cli(args) {
     Error(msg) => {
-      @stdio.stderr.write(msg)
+      @stdio.stderr.text.write(msg)
       if !msg.has_suffix("\n") {
-        @stdio.stderr.write("\n")
+        @stdio.stderr.text.write("\n")
       }
       @sys.exit(2)
       return
@@ -96,7 +96,7 @@ async fn main {
     Run(options) => {
       let query = @moonjq.parse(options.query) catch {
         err => {
-          @stdio.stderr.write("Error: \{err}\n")
+          @stdio.stderr.text.write("Error: \{err}\n")
           @sys.exit(3)
           return
         }
@@ -106,7 +106,7 @@ async fn main {
         write_results(query.eval_logs(input))
       } catch {
         err => {
-          @stdio.stderr.write("Error: \{err}\n")
+          @stdio.stderr.text.write("Error: \{err}\n")
           @sys.exit(5)
           return
         }
