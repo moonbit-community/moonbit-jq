@@ -1,5 +1,6 @@
 ///|
 /// Binary operators in jq
+#derive(Eq, ToJson, Debug)
 pub(all) enum BinaryOp {
   Add // +
   Subtract // -
@@ -14,7 +15,7 @@ pub(all) enum BinaryOp {
   GreaterEq // >=
   And // and
   Or // or
-} derive(Eq, ToJson, Debug)
+}
 
 ///|
 /// Preserve method-style access to derived equality operations.

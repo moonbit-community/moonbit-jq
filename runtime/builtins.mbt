@@ -229,7 +229,7 @@ fn range_values(
   let cursor = Ref(start)
   Machine::new(
     Values(
-      Iter::new(fn() {
+      Iter(fn() {
         let n = cursor.val
         if (step > 0 && n < end) || (step < 0 && n > end) {
           cursor.val += step

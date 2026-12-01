@@ -1,11 +1,12 @@
 ///|
 /// Literal values in jq expressions
+#derive(Eq, ToJson, Debug)
 pub(all) enum Literal {
   Null
   Bool(Bool)
   Number(Double)
   String(String)
-} derive(Eq, ToJson, Debug)
+}
 
 ///|
 /// Preserve method-style access to derived equality operations.

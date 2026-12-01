@@ -1,18 +1,21 @@
 ///|
 /// An immutable, name-resolved query. Each evaluation owns its execution state.
+#derive(Debug)
 pub struct Plan {
   priv entry : Int32
   priv nodes : Array[Node]
   priv functions : Array[Function]
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 priv struct Node {
   code : Code
   span : @ast.Span?
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 priv enum Code {
   Identity
   Constant(Json)
@@ -34,32 +37,36 @@ priv enum Code {
   ValueBuiltin(String, Array[Int32])
   Reduce(Int32, Int32, Int32, Int32, Int32?)
   Update(Int32, Int32, UpdateMode)
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 priv enum Navigation {
   Lookup(Int32)
   Each
   Slice(Int32?, Int32?)
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 priv enum UpdateMode {
   Assign
   Modify
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 priv struct Function {
   params : Array[Int32]
   body : Int32
-} derive(Debug)
+}
 
 ///|
 /// Name or arity error discovered before evaluation.
+#derive(Debug)
 pub(all) suberror CompileError {
   CompileError(String, @ast.Span?)
-} derive(Debug)
+}
 
 ///|
 pub impl Show for CompileError with fn output(self, logger) {

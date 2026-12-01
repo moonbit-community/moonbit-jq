@@ -1,5 +1,6 @@
 ///|
 /// Syntax only. Calls are resolved and interpolation is expanded by runtime.compile.
+#derive(Eq, ToJson, Debug)
 pub(all) enum Expr {
   Located(Span, Expr)
   Identity
@@ -35,7 +36,7 @@ pub(all) enum Expr {
   FunctionDef(String, Array[String], Expr)
   Scope(String, Array[String], Expr, Expr)
   FunctionCall(String, Array[Expr])
-} derive(Eq, ToJson, Debug)
+}
 
 ///|
 /// Preserve method-style access to derived equality operations.

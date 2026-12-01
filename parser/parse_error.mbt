@@ -1,12 +1,13 @@
 ///|
 /// Parser error types
+#derive(Eq, Debug)
 pub(all) suberror ParseError {
   Diagnostic(String, @ast.Span)
   UnexpectedToken(String, String) // (found, expected) - using String to avoid ToJson requirement
   UnexpectedEnd(String) // (expected)
   InvalidSyntax(String)
   InvalidExpression(String)
-} derive(Eq, Debug)
+}
 
 ///|
 /// Preserve method-style access to derived equality operations.

@@ -1,9 +1,10 @@
 ///|
 /// A token with its location in the original query.
+#derive(Eq, Debug)
 pub(all) struct LocatedToken {
   token : Token
   span : @ast.Span
-} derive(Eq, Debug)
+}
 
 ///|
 /// Tokenize a complete query, retaining UTF-16 source offsets.

@@ -4,38 +4,42 @@ package "moonbit-community/moonjq/runtime"
 import {
   "moonbit-community/moonjq/ast",
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
 pub fn compile(@ast.Expr) -> Plan raise CompileError
 
-pub fn eval(Plan, Json) -> Iter[Result[Json, EvalError]]
+pub fn eval(Plan, @json.Json) -> Iter[Result[@json.Json, EvalError]]
 
-pub fn eval_all(Plan, Json) -> Array[Json] raise EvalError
+pub fn eval_all(Plan, @json.Json) -> Array[@json.Json] raise EvalError
 
 // Errors
+#derive(@debug.Debug)
 pub(all) suberror CompileError {
   CompileError(String, @ast.Span?)
-} derive(@debug.Debug)
+}
 pub fn CompileError::output(Self, &Logger) -> Unit
 pub fn CompileError::to_repr(Self) -> @debug.Repr
 pub fn CompileError::to_string(Self) -> String
 pub impl Show for CompileError
 
+#derive(@debug.Debug)
 pub(all) suberror EvalError {
-  EvalError(Json, @ast.Span?)
-} derive(@debug.Debug)
+  EvalError(@json.Json, @ast.Span?)
+}
 pub fn EvalError::output(Self, &Logger) -> Unit
 pub fn EvalError::span(Self) -> @ast.Span?
 pub fn EvalError::to_repr(Self) -> @debug.Repr
 pub fn EvalError::to_string(Self) -> String
-pub fn EvalError::value(Self) -> Json
+pub fn EvalError::value(Self) -> @json.Json
 pub impl Show for EvalError
 
 // Types and methods
+#derive(@debug.Debug)
 pub struct Plan {
   // private fields
-} derive(@debug.Debug)
+}
 pub fn Plan::to_repr(Self) -> @debug.Repr
 
 // Type aliases

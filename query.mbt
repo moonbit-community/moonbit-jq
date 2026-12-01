@@ -1,8 +1,9 @@
 ///|
 /// Compiled jq query with private, immutable execution-plan storage.
+#derive(Debug)
 pub struct Query {
   priv plan : @runtime.Plan
-} derive(Debug)
+}
 
 ///|
 /// Preserve method-style access to the derived debug representation.
@@ -40,7 +41,7 @@ pub fn Query::eval_logs(
   let lines = logs.split("\n")
   let current : Ref[Iter[Result[Json, EvalError]]] = Ref(Iter::empty())
   let done = Ref(false)
-  Iter::new(fn() {
+  Iter(fn() {
     if done.val {
       return None
     }
