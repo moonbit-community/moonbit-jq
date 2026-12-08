@@ -1,21 +1,27 @@
 ///|
 /// Test error handling
-test "panic unexpected token" {
+test "parse rejects a bare format prefix" {
   try @parser.parse("@") catch {
-    @parser.UnexpectedToken("TAt", "expression") =>
-      debug_inspect(true, content="true")
-    _ => fail("expected UnexpectedToken(TAt, \"expression\")")
+    @parser.UnexpectedChar(0, '@') => ()
+    err => fail("expected UnexpectedChar(0, '@'), got \{err}")
   } noraise {
-    _ => fail("expected UnexpectedToken(TAt, \"expression\")")
+    _ => fail("expected UnexpectedChar(0, '@')")
   }
 }
 
 ///|
-test "panic unexpected end" {
+test "parse reports a missing then expression at EOF" {
   try @parser.parse("if .x then") catch {
-    @parser.UnexpectedEnd("TElse") => debug_inspect(true, content="true")
-    _ => fail("expected UnexpectedEnd(\"TElse\")")
+    @parser.Diagnostic(message, span) => {
+      assert_eq(
+        message,
+        @parser.UnexpectedToken("TEof", "expression").to_string(),
+      )
+      assert_eq(span.start, 10)
+      assert_eq(span.end, 10)
+    }
+    err => fail("expected a located parser diagnostic, got \{err}")
   } noraise {
-    _ => fail("expected UnexpectedEnd(\"TElse\")")
+    _ => fail("expected a diagnostic for the missing then expression")
   }
 }
