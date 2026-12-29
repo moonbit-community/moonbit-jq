@@ -181,7 +181,7 @@ async fn write_results(
 }
 
 ///|
-async fn main {
+fn main {
   let args = @env.args()[1:]
   match parse_cli(args) {
     Error(msg) => {
