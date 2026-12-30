@@ -1,10 +1,10 @@
 ///|
 /// An immutable, name-resolved query. Each evaluation owns its execution state.
 #derive(Debug)
-pub struct Plan {
-  priv entry : Int32
-  priv nodes : Array[Node]
-  priv functions : Array[Function]
+struct Plan {
+  entry : Int32
+  nodes : Array[Node]
+  functions : Array[Function]
 }
 
 ///|

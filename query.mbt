@@ -1,8 +1,8 @@
 ///|
 /// Compiled jq query with private, immutable execution-plan storage.
 #derive(Debug)
-pub struct Query {
-  priv plan : @runtime.Plan
+struct Query {
+  plan : @runtime.Plan
 }
 
 ///|
