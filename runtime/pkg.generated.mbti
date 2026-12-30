@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbit-community/moonjq/runtime"
 
 import {
@@ -37,9 +37,7 @@ pub impl Show for EvalError
 
 // Types and methods
 #derive(@debug.Debug)
-pub struct Plan {
-  // private fields
-}
+type Plan
 pub fn Plan::to_repr(Self) -> @debug.Repr
 
 // Type aliases

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbit-community/moonjq"
 
 import {
@@ -22,9 +22,7 @@ pub fn run_json(Query, @json.Json) -> Array[@json.Json] raise @runtime.EvalError
 
 // Types and methods
 #derive(@debug.Debug)
-pub struct Query {
-  // private fields
-}
+type Query
 pub fn Query::eval(Self, @json.Json) -> Iter[Result[@json.Json, @runtime.EvalError]]
 pub fn Query::eval_all(Self, @json.Json) -> Array[@json.Json] raise @runtime.EvalError
 pub fn Query::eval_logs(Self, String) -> Iter[Result[@json.Json, @runtime.EvalError]]

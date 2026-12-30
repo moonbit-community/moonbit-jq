@@ -82,7 +82,7 @@ async fn write_results(results : Iter[Result[Json, @moonjq.EvalError]]) -> Unit 
 }
 
 ///|
-async fn main {
+fn main {
   let args = @env.args()[1:]
   match parse_cli(args) {
     Error(msg) => {
